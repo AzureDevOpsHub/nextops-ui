@@ -22,7 +22,7 @@ spec:
           image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
 
           ports:
-            - containerPort: 3000
+            - containerPort: 80
 
 ---
 
@@ -50,7 +50,7 @@ spec:
           image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
 
           ports:
-            - containerPort: 3000
+            - containerPort: 80
 
 ---
 apiVersion: apps/v1
@@ -77,4 +77,4 @@ spec:
           image: nextpsacr.azurecr.io/nextops-ui:9d1f7e02d85d8c904a159d447689cb7c20c3ce3d
 
           ports:
-            - containerPort: 3000
+            - containerPort: 80
