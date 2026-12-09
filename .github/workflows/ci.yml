@@ -53,11 +53,9 @@ jobs:
 
       - name: Update dev image tag
         run: |
-          sed -i "s|newTag: .*|newTag: ${{ needs.build.outputs.image_tag }}|" apps/nextops-ui/overlays/dev/kustomization.yaml
+          sed -i "s|newTag: .*|newTag: ${{ needs.build.outputs.image_tag }}|" apps/nextops-ui/overlays/dev/kustomization.yml
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add .
           git commit -m "dev: update image tag to ${{ needs.build.outputs.image_tag }}"
           git push
-
-  # Staging/Prod baad me: yahi pattern, sirf overlays/staging aur overlays/prod ka path badal ke
