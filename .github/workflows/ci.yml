@@ -42,7 +42,7 @@ jobs:
   deploy-dev:
     if: github.event_name == 'push'
     needs: build
-    uses: ./.github/workflows/deploy.yml
+    uses: ./.github/workflows/ci.yml
     with:
       environment: dev
       image_tag: ${{ needs.build.outputs.image_tag }}
