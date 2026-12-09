@@ -1,4 +1,4 @@
-name: NextOps Pipeline
+name: NextOps CI-Pipeline
 
 on:
   pull_request:
@@ -48,20 +48,20 @@ jobs:
       image_tag: ${{ needs.build.outputs.image_tag }}
     secrets: inherit
 
-  deploy-staging:
-    if: github.event_name == 'push'
-    needs: [build, deploy-dev]
-    uses: ./.github/workflows/deploy.yml
-    with:
-      environment: staging
-      image_tag: ${{ needs.build.outputs.image_tag }}
-    secrets: inherit
+  # deploy-staging:
+  #   if: github.event_name == 'push'
+  #   needs: [build, deploy-dev]
+  #   uses: ./.github/workflows/deploy.yml
+  #   with:
+  #     environment: staging
+  #     image_tag: ${{ needs.build.outputs.image_tag }}
+  #   secrets: inherit
 
-  deploy-prod:
-    if: github.event_name == 'push'
-    needs: [build, deploy-staging]
-    uses: ./.github/workflows/deploy.yml
-    with:
-      environment: prod
-      image_tag: ${{ needs.build.outputs.image_tag }}
-    secrets: inherit
+  # deploy-prod:
+  #   if: github.event_name == 'push'
+  #   needs: [build, deploy-staging]
+  #   uses: ./.github/workflows/deploy.yml
+  #   with:
+  #     environment: prod
+  #     image_tag: ${{ needs.build.outputs.image_tag }}
+  #   secrets: inherit
